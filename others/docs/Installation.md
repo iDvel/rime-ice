@@ -69,7 +69,7 @@ rime_dir="$HOME/.local/share/fcitx5/rime" bash rime-install {recipe_name}
 <summary>℞ 安装或更新全部文件（初次安装先执行这个）</summary>
 
 ```bash
-bash rime-install iDvel/rime-ice
+bash rime-install iDvel/rime-ice --deploy
 ```
 
 </details>
@@ -80,7 +80,7 @@ bash rime-install iDvel/rime-ice
 词库配方只是更新具体词库文件，并不更新 `rime_ice.dict.yaml` 和 `melt_eng.dict.yaml`，因为用户可能会挂载其他词库。如果更新后部署时报错，可能是增、删、改了文件名，需要检查上面两个文件和词库的对应关系。
 
 ```bash
-bash rime-install iDvel/rime-ice:others/recipes/all_dicts
+bash rime-install iDvel/rime-ice:others/recipes/all_dicts --deploy
 ```
 
 </details>
@@ -91,7 +91,7 @@ bash rime-install iDvel/rime-ice:others/recipes/all_dicts
 词库配方只是更新具体词库文件，并不更新 `rime_ice.dict.yaml` 和 `melt_eng.dict.yaml`，因为用户可能会挂载其他词库。如果更新后部署时报错，可能是增、删、改了文件名，需要检查上面两个文件和词库的对应关系。
 
 ```bash
-bash rime-install iDvel/rime-ice:others/recipes/cn_dicts
+bash rime-install iDvel/rime-ice:others/recipes/cn_dicts --deploy
 ```
 
 </details>
@@ -100,7 +100,7 @@ bash rime-install iDvel/rime-ice:others/recipes/cn_dicts
 <summary>℞ 安装或更新英文词库（`en_dicts/` 目录内所有文件）</summary>
 
 ```bash
-bash rime-install iDvel/rime-ice:others/recipes/en_dicts
+bash rime-install iDvel/rime-ice:others/recipes/en_dicts --deploy
 ```
 
 </details>
@@ -109,7 +109,7 @@ bash rime-install iDvel/rime-ice:others/recipes/en_dicts
 <summary>℞ 安装或更新 Emoji（`opencc/` 目录内所有文件）</summary>
 
 ```bash
-bash rime-install iDvel/rime-ice:others/recipes/opencc
+bash rime-install iDvel/rime-ice:others/recipes/opencc --deploy
 ```
 
 </details>
@@ -165,7 +165,8 @@ bash rime-install iDvel/rime-ice:others/recipes/reverse_tone:schema=double_pinyi
 在仓库后加 `@tag` 即可，例如：
 
 ```sh
-bash rime-install iDvel/rime-ice@2024.05.21:others/recipes/full
+# Plum 2.0 安装没有 TOML 配方的历史版本时，可用 plum_legacy=1 启用 YAML 配方。
+plum_legacy=1 bash rime-install iDvel/rime-ice@2024.05.21:others/recipes/full
 ```
 
 </details>
@@ -173,7 +174,7 @@ bash rime-install iDvel/rime-ice@2024.05.21:others/recipes/full
 <details><summary>℞ 移除所有 lua 依赖</summary>
 
 ```bash
-bash rime-install iDvel/rime-ice:others/recipes/no_lua_schema
+plum_legacy=1 bash rime-install iDvel/rime-ice:others/recipes/no_lua_schema
 ```
 
 </details>
@@ -247,7 +248,7 @@ patch:
 1. 完整安装雾凇拼音后，再使用 plum 配方安装无 lua 配置：
 
 ```bash
-bash rime-install iDvel/rime-ice:others/recipes/no_lua_schema
+plum_legacy=1 bash rime-install iDvel/rime-ice:others/recipes/no_lua_schema
 ```
 
 2. 或者手动将 `others/no_lua_schema/` 目录下的文件粘贴并替换用户目录下文件。

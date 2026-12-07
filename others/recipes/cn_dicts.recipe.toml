@@ -1,0 +1,7 @@
+[recipe]
+id = "cn_dicts"
+name = "中文词库安装、更新"
+
+[install]
+source = ["cn_dicts/*", "radical_pinyin.dict.yaml"]
+exclude = ["lua/**", "opencc/**"]

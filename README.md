@@ -35,7 +35,7 @@ git clone https://github.com/rime/plum.git plum
 # 如使用其他客户端请手动指定 rime_dir 变量为对应的用户目录。
 # e.g. rime_dir="$HOME/.config/fcitx5/rime" bash rime-install iDvel/rime-ice
 cd ~/plum
-bash rime-install iDvel/rime-ice
+bash rime-install iDvel/rime-ice --deploy
 
 # 3. 双拼用户额外执行，全拼用户跳过。替换「double_pinyin_flypy」为你使用的方案
 bash rime-install iDvel/rime-ice:others/recipes/config:schema=double_pinyin_flypy
@@ -43,7 +43,7 @@ bash rime-install iDvel/rime-ice:others/recipes/config:schema=double_pinyin_flyp
 # 4. 如需万象语法模型，额外执行。替换「rime_ice」为你使用的方案
 bash rime-install iDvel/rime-ice:others/recipes/grammar:schema=rime_ice
 
-# 5. 重新部署
+# 5. 如果执行了第 3 或第 4 步，请在输入法前端重新部署一次。
 
 # 方案名称
 # rime_ice（雾凇拼音、全拼）

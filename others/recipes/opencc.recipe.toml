@@ -1,0 +1,8 @@
+[recipe]
+id = "opencc"
+name = "Emoji 映射安装、更新"
+
+[install]
+assets = ["opencc/**"]
+# 仅安装 Emoji 映射，排除 CLI 默认选取的顶层源码文件。
+exclude = ["*.yaml", "*.txt"]
