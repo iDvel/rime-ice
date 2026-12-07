@@ -85909,7 +85909,10 @@ sort: by_weight
 隔音术	ge yin shu	100
 隔音纸	ge yin zhi	100
 膈应感	ge ying gan	100
+硌硬感	ge ying gan	90
+硌硬人	ge ying ren	90
 膈应我	ge ying wo	100
+硌硬我	ge ying wo	90
 歌咏会	ge yong hui	100
 割油菜	ge you cai	100
 各有侧重	ge you ce zhong	100
@@ -104163,6 +104166,7 @@ sort: by_weight
 很高兴地宣布	hen gao xing de xuan bu	100
 很高兴今天	hen gao xing jin tian	100
 恨个啥	hen ge sha	100
+很硌硬	hen ge ying	90
 很给脸	hen gei lian	100
 很给脸啊	hen gei lian a	100
 很给面子嘛	hen gei mian zi ma	100
@@ -238438,6 +238442,7 @@ sort: by_weight
 特别高兴啊	te bie gao xing a	100
 特别高兴吧	te bie gao xing ba	100
 特别膈应	te bie ge ying	100
+特别硌硬	te bie ge ying	90
 特别给力	te bie gei li	100
 特别公积	te bie gong ji	100
 特别公积金	te bie gong ji jin	100
@@ -275667,6 +275672,7 @@ sort: by_weight
 心理感觉	xin li gan jue	100
 心里咯噔	xin li ge deng	100
 心里膈应	xin li ge ying	100
+心里硌硬	xin li ge ying	90
 心里挂念	xin li gua nian	100
 心里还想	xin li hai xiang	100
 心里还在想	xin li hai zai xiang	100
@@ -275723,6 +275729,7 @@ sort: by_weight
 心理弹性	xin li tan xing	100
 心里特别	xin li te bie	100
 心里特别膈应	xin li te bie ge ying	100
+心里特别硌硬	xin li te bie ge ying	90
 心理调试	xin li tiao shi	100
 心理调整	xin li tiao zheng	100
 心里偷着乐	xin li tou zhe le	100
