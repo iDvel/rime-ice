@@ -1,0 +1,18 @@
+[recipe]
+id = "full"
+name = "完整安装、更新"
+
+[install]
+source = [
+  "cn_dicts/*",
+  "en_dicts/*",
+  "*.schema.yaml",
+  "*.dict.yaml",
+  "default.yaml",
+  "squirrel.yaml",
+  "weasel.yaml",
+  "symbols_v.yaml",
+  "symbols_caps_v.yaml",
+  "custom_phrase.txt",
+]
+assets = ["lua/**", "opencc/**"]

@@ -1,0 +1,7 @@
+[recipe]
+id = "en_dicts"
+name = "英文词库安装、更新"
+
+[install]
+source = ["en_dicts/*"]
+exclude = ["lua/**", "opencc/**"]

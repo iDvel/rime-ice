@@ -1,0 +1,7 @@
+[recipe]
+id = "all_dicts"
+name = "所有词库安装、更新"
+
+[install]
+source = ["cn_dicts/*", "en_dicts/*", "radical_pinyin.dict.yaml"]
+assets = ["opencc/**"]
