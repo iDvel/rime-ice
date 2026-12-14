@@ -3282,7 +3282,7 @@
 #///
 ---
 name: base
-version: "2026-11-01"
+version: "2026-12-12"
 sort: by_weight
 ...
 # +_+
@@ -102311,6 +102311,7 @@ sort: by_weight
 盾脸姬蜂	dun lian ji feng	2
 炖莲子	dun lian zi	62
 吨粮田	dun liang tian	360
+炖料	dun liao	100
 盾鳞	dun lin	11
 敦伦	dun lun	34
 蹲马步	dun ma bu	590
@@ -128346,6 +128347,7 @@ sort: by_weight
 赶路	gan lu	30145
 甘露	gan lu	7074
 干路	gan lu	297
+干卤	gan lu	100
 甘露饼	gan lu bing	15
 甘露醇	gan lu chun	5335
 甘露醇注射液	gan lu chun zhu she ye	6
@@ -171632,6 +171634,7 @@ sort: by_weight
 # 华岱	hua dai	0
 花旦	hua dan	11660
 华诞	hua dan	8735
+滑蛋	hua dan	100
 # 华丹	hua dan	0
 话单分析	hua dan fen xi	12
 花蛋糕	hua dan gao	6774
@@ -257205,6 +257208,7 @@ sort: by_weight
 陆良鲇鱼	lu liang nian yu	5
 陆良县	lu liang xian	312
 炉料	lu liao	6420
+卤料	lu liao	100
 路咧	lu lie	111
 颅裂	lu lie	3
 胪列	lu lie	1
@@ -291758,6 +291762,7 @@ sort: by_weight
 牛家沟	niu jia gou	20
 牛家黄	niu jia huang	1
 纽家巷	niu jia xiang	3
+牛腱	niu jian	100
 牛鉴	niu jian	7
 牛剑锋	niu jian feng	200
 牛建军	niu jian jun	144
@@ -436781,6 +436786,8 @@ sort: by_weight
 贤路	xian lu	2105
 险路	xian lu	1560
 现露	xian lu	425
+现卤	xian lu	100
+鲜卤	xian lu	100
 线路板	xian lu ban	29340
 线路编码	xian lu bian ma	11
 线路标识	xian lu biao shi	6
@@ -465759,6 +465766,7 @@ sort: by_weight
 # 阎良	yan liang	0
 阎良区	yan liang qu	1465
 颜料	yan liao	84890
+腌料	yan liao	100
 颜料坊	yan liao fang	63
 眼裂	yan lie	42
 严令	yan ling	4690
@@ -496186,6 +496194,7 @@ sort: by_weight
 有路	you lu	20315
 邮路	you lu	5215
 油炉	you lu	1870
+油卤	you lu	100
 有路可走	you lu ke zou	485
 油路漏油	you lu lou you	59
 由陆路	you lu lu	395
