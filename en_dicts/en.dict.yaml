@@ -17,7 +17,7 @@
 # 转化应当大写的单词
 ---
 name: en
-version: "2026-10-01"
+version: "2026-12-24"
 sort: by_weight
 ...
 # +_+
@@ -11049,6 +11049,7 @@ Jesus	Jesus
 jet	jet
 jets	jets
 # jeux	jeux
+Jevons	Jevons
 Jew	Jew
 jewel	jewel
 jewellery	jewellery
