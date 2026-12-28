@@ -60,7 +60,8 @@ cd ~/plum
 # 安装配方到官方客户端的 Rime 目录：
 bash rime-install {recipe_name}
 # 对于非 Squirrel、Weasel 和 iBus 客户端，请通过 rime_dir 变量，手动指定 Rime 用户目录：
-rime_dir="$HOME/.local/share/fcitx5/rime" bash rime-install {recipe_name}
+# 例如 Linux 版 Fcitx5，默认使用 ~/.local/share/fcitx5/rime
+rime_dir="${FCITX_DATA_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/fcitx5}/rime" bash rime-install {recipe_name}
 ```
 
 **2. 安装雾凇拼音配方**
@@ -219,7 +220,7 @@ paru -S rime-ice-git
 参考下面的配置示例，修改对应输入法框架用户目录（见下）中的 `default.custom.yaml` 文件
 
 - iBus 为 `$HOME/.config/ibus/rime/`
-- Fcitx5 为 `$HOME/.local/share/fcitx5/rime/`
+- Fcitx5 默认为 `$HOME/.local/share/fcitx5/rime/`。设置了 `XDG_DATA_HOME` 时使用 `$XDG_DATA_HOME/fcitx5/rime/`。如果设置了 `FCITX_DATA_HOME`，则优先使用 `$FCITX_DATA_HOME/rime/`。
 
 <details>
 <summary>default.custom.yaml</summary>
