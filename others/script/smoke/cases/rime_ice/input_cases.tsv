@@ -26,6 +26,11 @@
 插件：以词定字：URL识别态放行左中括号	rime_ice	http://{bracketleft}{space}	http://[
 插件：以词定字：URL含模式字符不报错	rime_ice	http://my-site.com{bracketleft}{space}	http://my-site.com[
 插件：数字输入：不劫持R开头邮箱	rime_ice	R123@a.com{space}	R123@a.com
+插件：数字输入：小于一的小数	rime_ice	R0.5{space}	〇点五
+插件：数字输入：小数部分逐位读零	rime_ice	R1.002{space}	一点〇〇二
+插件：数字输入：万级全零保留零	rime_ice	R100005000{space}	一亿〇五千
+插件：数字输入：不足一元的金额	rime_ice	R0.05{Down}{Down}{Down}{space}	伍分
+插件：数字输入：带小数的大写	rime_ice	R100000.5{Down}{space}	壹拾萬点伍
 插件：部件辅码	rime_ice	ni`ren{space}	你
 插件：错字错音提示	rime_ice	qikefu{Control+Shift+Return}	契诃(hē)夫
 

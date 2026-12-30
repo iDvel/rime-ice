@@ -19,6 +19,13 @@ local function GetPreciseDecimal(nNum, n)
     return nRet;
 end
 
+-- 连续的零合并为一个
+local function mergeZeros(str, zero)
+    local count
+    repeat str, count = str:gsub(zero .. zero, zero) until count == 0
+    return str
+end
+
 local function decimal_func(str, posMap, valMap)
     local dec
     posMap = posMap or { [1] = "角", [2] = "分", [3] = "厘", [4] = "毫" }
@@ -70,6 +77,8 @@ local function number2cnChar(num, flag, digitUnit, wordFigure) --flag=0中文小
         digitUnit = digitUnit or { [1] = "万", [2] = "亿" }
         wordFigure = wordFigure or { [1] = "零", [2] = "壹", [3] = "拾", [4] = "元" }
     end
+    num = num:gsub("^0+(%d)", "%1")
+    if num == "0" then return wordFigure[1] .. wordFigure[4] end
     local lens = string.len(num)
     local result
     if lens < 5 then
@@ -84,10 +93,9 @@ local function number2cnChar(num, flag, digitUnit, wordFigure) --flag=0中文小
         result = ""
     end
 
-    result = result:gsub("^" .. wordFigure[1], "")
-    result = result:gsub(wordFigure[1] .. digitUnit[1], "")
-    result = result:gsub(wordFigure[1] .. digitUnit[2], "")
-    result = result:gsub(wordFigure[1] .. wordFigure[1], wordFigure[1])
+    -- 万级全为零时省略「万」，但保留「零」：100005000 是「一亿零五千」，不是「一亿五千」
+    result = result:gsub(wordFigure[1] .. digitUnit[1], wordFigure[1])
+    result = mergeZeros(result, wordFigure[1])
     result = result:gsub(wordFigure[1] .. "$", "")
     if lens > 4 then result = result:gsub("^" .. wordFigure[2] .. wordFigure[3], wordFigure[3]) end
     if result ~= "" then result = result .. wordFigure[4] else result = "数值超限！" end
@@ -107,8 +115,13 @@ local function number2zh(num, t)
     for pos = 1, string.len(num) do
         result = result .. wordFigure[tonumber(string.sub(num, pos, pos) + 1)]
     end
-    result = result:gsub(wordFigure[1] .. wordFigure[1], wordFigure[1])
-    return result:gsub(wordFigure[1] .. wordFigure[1], wordFigure[1])
+    return result
+end
+
+-- 拼接元和角分，不足一元时省略「零元」：0.5 是「伍角」，0.05 是「伍分」
+local function joinAmount(int, dec, zero)
+    if int == zero .. "元" and dec ~= "整" then return (dec:gsub("^" .. zero, "")) end
+    return int .. dec
 end
 
 local function number_translatorFunc(num)
@@ -119,16 +132,16 @@ local function number_translatorFunc(num)
             { number2cnChar(numberPart.int, 0, { "万", "亿" }, { "〇", "一", "十", "点" }) .. number2zh(numberPart.dec, 0),
                 "〔数字小写〕" })
         table.insert(result,
-            { number2cnChar(numberPart.int, 1, { "萬", "億" }, { "〇", "一", "十", "点" }) .. number2zh(numberPart.dec, 1),
+            { number2cnChar(numberPart.int, 1, { "萬", "億" }, { "零", "一", "十", "点" }) .. number2zh(numberPart.dec, 1),
                 "〔数字大写〕" })
     else
         table.insert(result, { number2cnChar(numberPart.int, 0, { "万", "亿" }, { "〇", "一", "十", "" }), "〔数字小写〕" })
         table.insert(result, { number2cnChar(numberPart.int, 1, { "萬", "億" }, { "零", "壹", "拾", "" }), "〔数字大写〕" })
     end
     table.insert(result,
-        { number2cnChar(numberPart.int, 0) ..
-        decimal_func(numberPart.dec, { [1] = "角", [2] = "分", [3] = "厘", [4] = "毫" },
-            { [0] = "〇", "一", "二", "三", "四", "五", "六", "七", "八", "九" }), "〔金额小写〕" })
+        { joinAmount(number2cnChar(numberPart.int, 0),
+            decimal_func(numberPart.dec, { [1] = "角", [2] = "分", [3] = "厘", [4] = "毫" },
+                { [0] = "〇", "一", "二", "三", "四", "五", "六", "七", "八", "九" }), "〇"), "〔金额小写〕" })
 
     local number2cnCharInt = number2cnChar(numberPart.int, 1)
     local number2cnCharDec = decimal_func(numberPart.dec, { [1] = "角", [2] = "分", [3] = "厘", [4] = "毫" }, { [0] = "零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖" })
@@ -137,7 +150,7 @@ local function number_translatorFunc(num)
         table.insert(result, { number2cnCharInt_var .. number2cnCharDec , "〔金额大写〕"})
         -- 会计书写要求 https://github.com/iDvel/rime-ice/issues/989
     else
-        table.insert(result, { number2cnCharInt .. number2cnCharDec , "〔金额大写〕"})
+        table.insert(result, { joinAmount(number2cnCharInt, number2cnCharDec, "零"), "〔金额大写〕"})
     end
     return result
 end
