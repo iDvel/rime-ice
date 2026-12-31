@@ -24,7 +24,7 @@ local function new_lunar_cand( lunar_info, env, seg )
         values[LUNAR_KEYS[i]] = part;
         i = i + 1
     end
-    values['俗称农历月'] = values['农历月']:gsub( '十二月', '腊月' )
+    values['俗称农历月'] = values['农历月']:gsub( '十一月', '冬月' ):gsub( '十二月', '腊月' )
     values['简记农历日'] = values['农历日']:gsub( '^二十([一二三四五六七八九])$', '廿%1' )
     local args = {}
     for _, field in ipairs( env.lunar_template_fields ) do args[#args + 1] = values[field] or '' end
